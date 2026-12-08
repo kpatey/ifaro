@@ -24,14 +24,14 @@
     header {
       background: var(--navy);
       color: white;
-      padding: 1.25rem 0;
+      padding: 0.9rem 0;
       position: sticky;
       top: 0;
       z-index: 100;
     }
     .header-inner { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.05em; }
-    .logo span { color: var(--gold); }
+    .logo-link { display: flex; align-items: center; text-decoration: none; }
+    .logo-img { height: 48px; width: auto; }
     nav a {
       color: white;
       text-decoration: none;
@@ -43,13 +43,20 @@
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, #1a365d 100%);
       color: white;
-      padding: 5rem 0 4rem;
+      padding: 4rem 0 4rem;
       text-align: center;
     }
-    .hero h1 { font-size: 3.2rem; margin-bottom: 0.5rem; letter-spacing: 0.08em; }
-    .hero .full-name { font-size: 1.15rem; opacity: 0.9; margin-bottom: 1rem; }
+    .hero-logo {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto 1.5rem;
+      display: block;
+      filter: brightness(1.1);
+    }
+    .hero h1 { display: none; }
+    .hero .full-name { font-size: 1.15rem; opacity: 0.9; margin-bottom: 0.6rem; }
     .hero .slogan {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-style: italic;
       color: var(--gold);
       margin-bottom: 1.5rem;
@@ -169,17 +176,19 @@
     }
     footer .tagline { color: var(--gold); font-style: italic; margin-top: 0.5rem; }
     @media (max-width: 600px) {
-      .hero h1 { font-size: 2.4rem; }
       nav { display: none; }
       .step { padding-left: 1.5rem; padding-top: 4rem; }
       .step::before { top: 1.25rem; left: 50%; transform: translateX(-50%); }
+      .hero-logo { max-width: 300px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container header-inner">
-      <div class="logo">i<span>FARO</span></div>
+      <a href="#" class="logo-link">
+        <img src="logo.svg" alt="iFARO" class="logo-img">
+      </a>
       <nav>
         <a href="#pillars">Pillars</a>
         <a href="#why">Why Join</a>
@@ -191,7 +200,7 @@
 
   <section class="hero">
     <div class="container">
-      <h1>iFARO</h1>
+      <img src="logo.svg" alt="iFARO - International Fabricators Alliance Resource Organization" class="hero-logo">
       <p class="full-name">International Fabricators Alliance Resource Organization</p>
       <p class="slogan">Fabricators helping Fabricators</p>
       <p>A cooperative alliance that strengthens independent fabricators through collective buying power, smarter financing, shared technology, lower energy costs, real-world knowledge, and a direct member-to-member equipment exchange.</p>
