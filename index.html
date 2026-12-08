@@ -2,309 +2,180 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iFARO – International Fabricators Alliance Resource Organization</title>
-  <meta name="description" content="iFARO is a cooperative alliance that strengthens independent fabricators through collective buying power, financing, technology, energy solutions, shared knowledge, and a member-to-member equipment exchange.">
-  <style>
-    :root {
-      --navy: #0f2c4c;
-      --steel: #4a5568;
-      --gold: #d69e2e;
-      --light: #f7fafc;
-      --white: #ffffff;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      line-height: 1.6;
-      color: var(--navy);
-      background: var(--light);
-    }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 0.9rem 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .header-inner { display: flex; justify-content: space-between; align-items: center; }
-    .logo-link { display: flex; align-items: center; text-decoration: none; }
-    .logo-img { height: 48px; width: auto; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-weight: 500;
-      opacity: 0.9;
-    }
-    nav a:hover { opacity: 1; color: var(--gold); }
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #1a365d 100%);
-      color: white;
-      padding: 4rem 0 4rem;
-      text-align: center;
-    }
-    .hero-logo {
-      max-width: 420px;
-      width: 100%;
-      margin: 0 auto 1.5rem;
-      display: block;
-      filter: brightness(1.1);
-    }
-    .hero h1 { display: none; }
-    .hero .full-name { font-size: 1.15rem; opacity: 0.9; margin-bottom: 0.6rem; }
-    .hero .slogan {
-      font-size: 1.35rem;
-      font-style: italic;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-    .hero p { max-width: 700px; margin: 0 auto 2rem; opacity: 0.95; font-size: 1.1rem; }
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 0.85rem 1.8rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0.4rem;
-      transition: transform 0.15s, background 0.15s;
-    }
-    .btn:hover { background: #ecc94b; transform: translateY(-2px); }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid white;
-      color: white;
-    }
-    .btn-outline:hover { background: white; color: var(--navy); }
-    section { padding: 4rem 0; }
-    h2 { font-size: 2rem; margin-bottom: 1.5rem; text-align: center; color: var(--navy); }
-    .intro { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.15rem; color: var(--steel); }
-    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-    .pillar {
-      background: white;
-      border-radius: 10px;
-      padding: 1.75rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      border-top: 4px solid var(--gold);
-    }
-    .pillar h3 { font-size: 1.25rem; margin-bottom: 0.6rem; color: var(--navy); }
-    .pillar p { color: var(--steel); font-size: 0.98rem; }
-    .why { background: white; }
-    .why ul { max-width: 700px; margin: 1.5rem auto 0; list-style: none; }
-    .why li {
-      padding: 0.6rem 0;
-      padding-left: 1.8rem;
-      position: relative;
-      color: var(--steel);
-    }
-    .why li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-weight: bold;
-    }
-    .membership {
-      background: #edf2f7;
-    }
-    .steps {
-      max-width: 800px;
-      margin: 2rem auto 0;
-      counter-reset: step;
-    }
-    .step {
-      background: white;
-      border-radius: 10px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-      position: relative;
-      padding-left: 4.5rem;
-    }
-    .step::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      left: 1.25rem;
-      top: 1.5rem;
-      width: 2.4rem;
-      height: 2.4rem;
-      background: var(--navy);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-    .step h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.4rem;
-      color: var(--navy);
-    }
-    .step p {
-      color: var(--steel);
-      font-size: 0.98rem;
-    }
-    .note {
-      max-width: 800px;
-      margin: 2rem auto 0;
-      text-align: center;
-      font-size: 1.05rem;
-      color: var(--steel);
-      font-style: italic;
-    }
-    .cta {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 4rem 0;
-    }
-    .cta h2 { color: white; }
-    .cta p { opacity: 0.9; margin-bottom: 1.5rem; }
-    footer {
-      background: #0a1f33;
-      color: rgba(255,255,255,0.7);
-      text-align: center;
-      padding: 2rem 0;
-      font-size: 0.95rem;
-    }
-    footer .tagline { color: var(--gold); font-style: italic; margin-top: 0.5rem; }
-    @media (max-width: 600px) {
-      nav { display: none; }
-      .step { padding-left: 1.5rem; padding-top: 4rem; }
-      .step::before { top: 1.25rem; left: 50%; transform: translateX(-50%); }
-      .hero-logo { max-width: 300px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iFARO &ndash; International Fabricators Alliance Resource Organization</title>
+  <meta name="description" content="iFARO is a cooperative alliance of independent fabrication shops. Members pool their buying power, share freight and financing, and trade knowledge and equipment.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f2c4c">
+  <script>(function(){var t=null;try{t=localStorage.getItem("ifaro-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+  <link rel="canonical" href="https://kpatey.github.io/ifaro/">
+  <link rel="alternate" hreflang="en" href="https://kpatey.github.io/ifaro/"><link rel="alternate" hreflang="es" href="https://kpatey.github.io/ifaro/es/"><link rel="alternate" hreflang="x-default" href="https://kpatey.github.io/ifaro/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/roboto/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/material-symbols/material-symbols-outlined-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>.menu-button,#theme-toggle{display:none!important}@media (max-width:599.98px){.app-bar-inner{flex-wrap:wrap}.site-nav{position:static;transform:none;visibility:visible;width:100%;background:none;box-shadow:none;padding:0 0 8px;color:#fff}.site-nav ul{flex-direction:row;flex-wrap:wrap}.site-nav a{color:#fff;height:40px;width:auto}.drawer-head{display:none}}</style></noscript>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="iFARO">
+  <meta property="og:title" content="iFARO &ndash; International Fabricators Alliance Resource Organization">
+  <meta property="og:description" content="iFARO is a cooperative alliance of independent fabrication shops. Members pool their buying power, share freight and financing, and trade knowledge and equipment.">
+  <meta property="og:url" content="https://kpatey.github.io/ifaro/">
+  <meta property="og:image" content="https://kpatey.github.io/ifaro/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="iFARO, International Fabricators Alliance Resource Organization. Fabricators helping Fabricators">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="container header-inner">
-      <a href="#" class="logo-link">
-        <img src="logo.svg" alt="iFARO" class="logo-img">
-      </a>
-      <nav>
-        <a href="#pillars">Pillars</a>
-        <a href="#why">Why Join</a>
-        <a href="#membership">Membership</a>
-        <a href="#join">Join</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="app-bar">
+    <div class="container app-bar-inner">
+      <button id="menu-button" class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span class="icon" aria-hidden="true">&#xe5d2;</span></button>
+      <a class="brand" href="index.html" aria-label="iFARO, Home"><img src="assets/img/logo-compact-light.svg" alt="iFARO" width="419" height="164"></a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <div class="drawer-head"><p class="drawer-title">Menu</p><button id="drawer-close" class="icon-button" type="button" aria-label="Close menu"><span class="icon" aria-hidden="true">&#xe14c;</span></button></div>
+        <ul><li><a href="#about"><span class="icon" aria-hidden="true">&#xe88e;</span><span>About</span></a></li><li><a href="#pillars"><span class="icon" aria-hidden="true">&#xe9f4;</span><span>Pillars</span></a></li><li><a href="#membership"><span class="icon" aria-hidden="true">&#xe031;</span><span>Membership</span></a></li><li><a href="apply.html"><span class="icon" aria-hidden="true">&#xe745;</span><span>Apply</span></a></li></ul>
       </nav>
+      <div class="lang-toggle" role="group" aria-label="Language"><span aria-current="true" lang="en" title="English">EN</span><span class="sep" aria-hidden="true">|</span><a href="es/index.html" hreflang="es" lang="es" title="Español">ES<span class="visually-hidden"> (Español)</span></a></div>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme"><span class="icon" aria-hidden="true">&#xe51c;</span></button>
     </div>
+    <div id="scrim" class="scrim"></div>
   </header>
-
-  <section class="hero">
-    <div class="container">
-      <img src="logo.svg" alt="iFARO - International Fabricators Alliance Resource Organization" class="hero-logo">
-      <p class="full-name">International Fabricators Alliance Resource Organization</p>
-      <p class="slogan">Fabricators helping Fabricators</p>
-      <p>A cooperative alliance that strengthens independent fabricators through collective buying power, smarter financing, shared technology, lower energy costs, real-world knowledge, and a direct member-to-member equipment exchange.</p>
-      <a href="#join" class="btn">Join the Alliance</a>
-      <a href="#pillars" class="btn btn-outline">Explore the Six Pillars</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2>About iFARO</h2>
-      <p class="intro">iFARO is a member-driven alliance built by fabricators, for fabricators. We exist to increase the buying power, operational strength, and collective knowledge of independent shops. By working together, members gain access to resources that large companies already enjoy — while keeping their independence.</p>
-    </div>
-  </section>
-
-  <section id="pillars" style="background: #edf2f7;">
-    <div class="container">
-      <h2>Our Six Pillars</h2>
-      <div class="pillars">
-        <div class="pillar">
-          <h3>1. Buyers United</h3>
-          <p>Group purchasing power for equipment, tooling, consumables, and materials. Members also collaborate on logistics — sharing trucking, backhauls, and containers on partial loads — to lower freight costs and improve delivery efficiency.</p>
-        </div>
-        <div class="pillar">
-          <h3>2. Friends That Finance</h3>
-          <p>Preferred financing partners. A trusted network of lenders who understand fabrication businesses and offer competitive rates and flexible terms to members.</p>
-        </div>
-        <div class="pillar">
-          <h3>3. Tools & Tech That Talk</h3>
-          <p>Unified shop technology. Software and systems that allow machines, processes, and shops to communicate — reducing waste and increasing efficiency.</p>
-        </div>
-        <div class="pillar">
-          <h3>4. Power to the Machine</h3>
-          <p>On-site energy solutions. Local micro-power and energy strategies that lower the cost of running fabrication equipment and improve long-term profitability.</p>
-        </div>
-        <div class="pillar">
-          <h3>5. Methods to Manufacture</h3>
-          <p>Shared expertise. A practical forum and knowledge base where real fabricators share proven tips, tricks, processes, and best practices.</p>
-        </div>
-        <div class="pillar">
-          <h3>6. Member Exchange</h3>
-          <p>Member-to-member marketplace. Buy, sell, trade, or lease equipment, machines, and tools directly with other fabricators. Keep value inside the network.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <img class="hero-logo logo-for-light" src="assets/img/logo-full.svg" alt="iFARO, International Fabricators Alliance Resource Organization. Fabricators helping Fabricators" width="600" height="284">
+        <img class="hero-logo logo-for-dark" src="assets/img/logo-full-light.svg" alt="iFARO, International Fabricators Alliance Resource Organization. Fabricators helping Fabricators" width="600" height="284">
+        <h1 id="hero-title">Independent fabricators, stronger together.</h1>
+        <p class="lede">iFARO is a cooperative alliance of independent fabrication shops. Members pool their buying power, share freight and financing, and trade knowledge and equipment with people who run shops too.</p>
+        <div class="btn-row">
+          <a class="btn btn-filled" href="apply.html"><span class="icon" aria-hidden="true">&#xe745;</span>Fill out the membership application</a>
+          <a class="btn btn-outlined" href="#membership">See how it works</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="why" class="why">
-    <div class="container">
-      <h2>Why Join iFARO</h2>
-      <ul>
-        <li>Stronger purchasing power on new equipment and supplies</li>
-        <li>Shared logistics — trucking, backhauls, and containers on partial loads</li>
-        <li>Access to better financing options</li>
-        <li>Practical technology that works across machines</li>
-        <li>Lower energy costs</li>
-        <li>Real advice from people who run shops</li>
-        <li>A private marketplace to buy and sell equipment with other members</li>
-        <li>A growing network of fabricators who actively help each other succeed</li>
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head"><h2 id="about-title">About iFARO</h2></div>
+        <div class="card about-card"><p>iFARO is built by fabricators, for fabricators. Large companies get volume discounts, preferred financing and in-house expertise. Independent shops rarely do. By working together through six shared programs, members get those advantages while keeping full control of their own businesses.</p></div>
+      </div>
+    </section>
+
+    <section id="pillars" class="section section-alt" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-head"><h2 id="pillars-title">Our six pillars</h2><p>Six programs, all open to members today.</p></div>
+        <div class="grid grid-3">
+          <article class="card pillar">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xe547;</span></div>
+            <span class="pillar-num">Pillar 1</span>
+            <h3>Buyers United</h3>
+            <p class="lead">Buy together, pay less.</p>
+            <p>Members combine orders for equipment, tooling, consumables and materials, and share trucking, backhauls and containers on partial loads to cut freight costs.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xe84f;</span></div>
+            <span class="pillar-num">Pillar 2</span>
+            <h3>Friends That Finance</h3>
+            <p class="lead">Financing from lenders who know fabrication.</p>
+            <p>Members are introduced to equipment lenders who understand how shops earn, with competitive rates and flexible terms.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xe9f4;</span></div>
+            <span class="pillar-num">Pillar 3</span>
+            <h3>Tools &amp; Tech That Talk</h3>
+            <p class="lead">Shop software that connects your machines.</p>
+            <p>Members share access to systems that let machines, processes and shops exchange information, cutting waste and rework.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xea0b;</span></div>
+            <span class="pillar-num">Pillar 4</span>
+            <h3>Power to the Machine</h3>
+            <p class="lead">Lower the cost of running your machines.</p>
+            <p>Members explore on-site power options and energy strategies that reduce electricity costs over the long term.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xea19;</span></div>
+            <span class="pillar-num">Pillar 5</span>
+            <h3>Methods to Manufacture</h3>
+            <p class="lead">Learn from people who run shops.</p>
+            <p>A members&rsquo; forum and knowledge base where experienced fabricators share proven processes and best practices.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xe8d4;</span></div>
+            <span class="pillar-num">Pillar 6</span>
+            <h3>Member Exchange</h3>
+            <p class="lead">Trade equipment with members you trust.</p>
+            <p>Buy, sell, trade or lease machines and tools directly with other members, and keep the value inside the network.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head"><h2 id="why-title">What members get</h2></div>
+        <div class="grid grid-3">
+          <article class="card card-elevated">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xe2eb;</span></div>
+            <h3>Save money</h3>
+            <p>Combined orders, shared freight and better financing terms.</p>
+          </article>
+          <article class="card card-elevated">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xf049;</span></div>
+            <h3>Run better</h3>
+            <p>Connected shop software, lower energy costs and proven methods from other shops.</p>
+          </article>
+          <article class="card card-elevated">
+            <div class="card-icon"><span class="icon" aria-hidden="true">&#xf233;</span></div>
+            <h3>Belong to a trusted network</h3>
+            <p>Every member is sponsored, reviewed and voted in by other members.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="membership" class="section section-alt" aria-labelledby="membership-title">
+      <div class="container">
+        <div class="section-head"><h2 id="membership-title">How membership works</h2><p>iFARO is a selective alliance. We protect the quality and trust of the network so that every member benefits.</p></div>
+        <ol class="steps">
+          <li><div class="card"><h3>Sponsorship by a current member</h3><p>An existing iFARO member vouches for your character and professionalism.</p></div></li>
+          <li><div class="card"><h3>Complete an application</h3><p>Tell us about your company, your years in the industry, your areas of expertise and your trade references in the <a href="apply.html">membership application</a>.</p></div></li>
+          <li><div class="card"><h3>Business standing review</h3><p>Applicants show good business standing, such as a satisfactory Better Business Bureau record where one exists, and no unresolved litigation.</p></div></li>
+          <li><div class="card"><h3>Member vote</h3><p>Current members review your application and vote on admitting your shop to the alliance.</p></div></li>
+        </ol>
+        <div class="callout"><span class="icon" aria-hidden="true">&#xe174;</span><p><strong>No sponsor yet?</strong> If you don&rsquo;t know a current member, contact iFARO at <a href="mailto:info@ifaro.org">info@ifaro.org</a> and ask to be introduced to a member.</p></div>
+        <p class="note">This process keeps every member a serious, experienced fabricator who shares our values of integrity, cooperation and mutual support.</p>
+      </div>
+    </section>
+
+    <section id="join" class="section cta on-navy" aria-labelledby="join-title">
+      <div class="container">
+        <h2 id="join-title">Ready to strengthen your shop?</h2>
+        <p>Join an alliance of fabricators who buy smarter, finance better, share what works and help each other directly.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="apply.html"><span class="icon" aria-hidden="true">&#xe745;</span>Fill out the membership application</a>
+          <a class="btn btn-outlined" href="mailto:info@ifaro.org"><span class="icon" aria-hidden="true">&#xe0be;</span>Email info@ifaro.org</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/img/logo-compact-light.svg" alt="iFARO" width="419" height="164" loading="lazy">
+      <div>
+        <p>&copy; 2026 iFARO &ndash; International Fabricators Alliance Resource Organization</p>
+        <p class="tagline">Fabricators helping Fabricators</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="apply.html">Membership application</a></li>
+        <li><a href="es/index.html" hreflang="es" lang="es">Español</a></li>
       </ul>
-    </div>
-  </section>
-
-  <section id="membership" class="membership">
-    <div class="container">
-      <h2>How Membership Works</h2>
-      <p class="intro" style="margin-bottom: 0.5rem;">iFARO is a selective alliance. We protect the quality and trust of our network so that every member benefits.</p>
-      
-      <div class="steps">
-        <div class="step">
-          <h3>Sponsorship by a Current Member</h3>
-          <p>New applicants must be sponsored by an existing iFARO member who is willing to vouch for their character and professionalism.</p>
-        </div>
-        <div class="step">
-          <h3>Complete an Application</h3>
-          <p>Submit a membership application that includes company information, years in the industry, areas of expertise, and trade references.</p>
-        </div>
-        <div class="step">
-          <h3>Business Standing Review</h3>
-          <p>Applicants must demonstrate good business standing, including a satisfactory Better Business Bureau record and no unresolved outstanding litigation.</p>
-        </div>
-        <div class="step">
-          <h3>Member Vote</h3>
-          <p>Current members review the application and vote on whether to accept the new member into the alliance.</p>
-        </div>
-      </div>
-
-      <p class="note">This process ensures that every member is a serious, experienced fabricator who shares our values of integrity, cooperation, and mutual support.</p>
-    </div>
-  </section>
-
-  <section id="join" class="cta">
-    <div class="container">
-      <h2>Ready to strengthen your shop?</h2>
-      <p>Join a growing alliance of fabricators who are buying smarter, financing better, sharing what works, and helping each other directly.</p>
-      <a href="mailto:info@ifaro.org" class="btn">Request Membership Information</a>
-      <p style="margin-top: 1.2rem; font-size: 0.95rem; opacity: 0.8;">No pressure. Just real conversations with people who understand the shop floor.</p>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 iFARO – International Fabricators Alliance Resource Organization</p>
-      <p class="tagline">Fabricators helping Fabricators</p>
     </div>
   </footer>
 </body>
