@@ -101,6 +101,57 @@
       color: var(--gold);
       font-weight: bold;
     }
+    .membership {
+      background: #edf2f7;
+    }
+    .steps {
+      max-width: 800px;
+      margin: 2rem auto 0;
+      counter-reset: step;
+    }
+    .step {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      position: relative;
+      padding-left: 4.5rem;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1.25rem;
+      top: 1.5rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      background: var(--navy);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .step h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      color: var(--navy);
+    }
+    .step p {
+      color: var(--steel);
+      font-size: 0.98rem;
+    }
+    .note {
+      max-width: 800px;
+      margin: 2rem auto 0;
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--steel);
+      font-style: italic;
+    }
     .cta {
       background: var(--navy);
       color: white;
@@ -120,6 +171,8 @@
     @media (max-width: 600px) {
       .hero h1 { font-size: 2.4rem; }
       nav { display: none; }
+      .step { padding-left: 1.5rem; padding-top: 4rem; }
+      .step::before { top: 1.25rem; left: 50%; transform: translateX(-50%); }
     }
   </style>
 </head>
@@ -130,6 +183,7 @@
       <nav>
         <a href="#pillars">Pillars</a>
         <a href="#why">Why Join</a>
+        <a href="#membership">Membership</a>
         <a href="#join">Join</a>
       </nav>
     </div>
@@ -197,6 +251,34 @@
         <li>A private marketplace to buy and sell equipment with other members</li>
         <li>A growing network of fabricators who actively help each other succeed</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="membership" class="membership">
+    <div class="container">
+      <h2>How Membership Works</h2>
+      <p class="intro" style="margin-bottom: 0.5rem;">iFARO is a selective alliance. We protect the quality and trust of our network so that every member benefits.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <h3>Sponsorship by a Current Member</h3>
+          <p>New applicants must be sponsored by an existing iFARO member who is willing to vouch for their character and professionalism.</p>
+        </div>
+        <div class="step">
+          <h3>Complete an Application</h3>
+          <p>Submit a membership application that includes company information, years in the industry, areas of expertise, and trade references.</p>
+        </div>
+        <div class="step">
+          <h3>Business Standing Review</h3>
+          <p>Applicants must demonstrate good business standing, including a satisfactory Better Business Bureau record and no unresolved outstanding litigation.</p>
+        </div>
+        <div class="step">
+          <h3>Member Vote</h3>
+          <p>Current members review the application and vote on whether to accept the new member into the alliance.</p>
+        </div>
+      </div>
+
+      <p class="note">This process ensures that every member is a serious, experienced fabricator who shares our values of integrity, cooperation, and mutual support.</p>
     </div>
   </section>
 
